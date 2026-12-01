@@ -256,13 +256,25 @@ function toggleSidebar() {
     pushClass(main, 'sidebar-collapsed');
   }
   
+  const clearSpin = () => {
+    deleteClass(collapseToggle, 'is-rotating-collapse');
+    deleteClass(collapseToggle, 'is-rotating-expand');
+  };
+
   // 点击切换
   collapseToggle.addEventListener('click', function(event) {
     event.preventDefault();
     event.stopPropagation();
-    
+
     const currentlyCollapsed = containsClass(aside, 'collapsed');
-    
+
+    clearSpin();
+    void collapseToggle.offsetWidth;
+    pushClass(
+      collapseToggle,
+      currentlyCollapsed ? 'is-rotating-expand' : 'is-rotating-collapse'
+    );
+
     if (currentlyCollapsed) {
       // 展开侧边栏
       deleteClass(aside, 'collapsed');
@@ -276,6 +288,11 @@ function toggleSidebar() {
       pushClass(main, 'sidebar-collapsed');
       bank.setItem(sidebarStorageKey, 'true');
     }
+  });
+
+  collapseToggle.addEventListener('animationend', function(event) {
+    if (!event.target.classList.contains('aside_collapse_chevron')) return;
+    clearSpin();
   });
 }
 

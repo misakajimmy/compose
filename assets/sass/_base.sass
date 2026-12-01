@@ -169,7 +169,8 @@ hr
       display: none
   &.collapsed
     @media screen and (min-width: 42rem)
-      display: none
+      // Width collapse is animated via site.css grid columns; keep in flow.
+      pointer-events: none
   h3
     position: relative
     ul
@@ -183,33 +184,37 @@ hr
   display: none
   @media screen and (min-width: 42rem)
     display: flex
-    position: fixed
-    top: 120px
-    left: calc(50% - 1000px - 25px)
-    padding: 0.5rem
+    position: sticky
+    top: 50vh
+    padding: 0
     border: none
-    background: var(--accent)
-    border-radius: 0.25rem
+    background: transparent
+    border-radius: 0
     cursor: pointer
-    z-index: 10001
+    z-index: 30
     align-items: center
     justify-content: center
-    transition: all 0.3s ease
-    &:hover
-      background: var(--theme)
+    transition: opacity 0.2s ease
+    &:hover,
+    &:focus-visible
+      background: transparent
+      opacity: 1
+      outline: none
       svg
-        fill: var(--light)
+        fill: currentColor
+        transform: scale(1.2)
     svg
       width: 1rem
       height: 1rem
-      fill: var(--text)
-      transition: transform 0.3s ease, fill 0.2s ease
+      fill: currentColor
+      transform-origin: 50% 50%
+      transition: transform 0.22s ease
 
 .main.sidebar-collapsed .aside_collapse_toggle
   @media screen and (min-width: 42rem)
-    background: var(--theme)
+    background: transparent
     svg
-      fill: var(--light)
+      fill: currentColor
       transform: rotate(180deg)
 
 th, td
