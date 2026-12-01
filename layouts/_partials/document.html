@@ -1,11 +1,15 @@
-<button class="aside_collapse_toggle toggle" title="折叠侧边栏" role="button" aria-label="折叠侧边栏">
-  {{ partial "sprite" (dict "icon" "carly") }}
-</button>
-<div class="grid-auto">
-  {{- partial "sidebar" . }}
-  <main class="content">
-    <h1>{{ .Title }}</h1>
-    {{- .Content }}
-    {{ partial "pager" . }}
-  </main>
+<div class="docs-layout">
+  <div class="grid-auto">
+    {{- partial "sidebar" . }}
+    <button class="aside_collapse_toggle" type="button" title="折叠侧边栏" aria-label="折叠侧边栏">
+      <svg class="aside_collapse_chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M14.7 6.3a1 1 0 0 1 0 1.4L10.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0z"/>
+      </svg>
+    </button>
+    <main class="content">
+      <h1>{{ .Title }}</h1>
+      {{- .Content }}
+      {{ partial "pager" . }}
+    </main>
+  </div>
 </div>
